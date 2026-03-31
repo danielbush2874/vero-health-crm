@@ -19,10 +19,10 @@ type UserProfile = {
 const ROLES = ['admin', 'doctor', 'staff', 'viewer']
 
 const ROLE_STYLES: Record<string, { bg: string; color: string }> = {
-  admin:   { bg: 'rgba(139,92,246,0.15)', color: '#a78bfa' },
-  doctor:  { bg: 'rgba(0,112,243,0.15)',  color: '#60a5fa' },
-  staff:   { bg: 'rgba(16,185,129,0.15)', color: '#34d399' },
-  viewer:  { bg: 'rgba(136,136,136,0.15)',color: '#888888' },
+  admin:   { bg: 'rgba(124,58,237,0.1)',  color: '#7c3aed' },
+  doctor:  { bg: 'rgba(61,96,152,0.1)',   color: '#3d6098' },
+  staff:   { bg: 'rgba(5,150,105,0.1)',   color: '#059669' },
+  viewer:  { bg: '#f4f4f5',               color: '#71717a' },
 }
 
 export function UserManagement() {
@@ -112,21 +112,21 @@ export function UserManagement() {
     setEditValues({ name: user.name, role: user.role })
   }
 
-  const inputClass = "flex h-9 w-full rounded-md border px-3 py-1 text-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#0070f3]"
-  const inputStyle = { backgroundColor: '#1a1a1a', borderColor: '#333', color: '#fff' }
+  const inputClass = "flex h-9 w-full rounded-md border px-3 py-1 text-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#3d6098]"
+  const inputStyle = { backgroundColor: '#ffffff', borderColor: '#e4e4e7', color: '#18181b' }
   const selectStyle = { ...inputStyle, height: '36px' }
 
   return (
     <div className="space-y-4">
       {/* Header row */}
       <div className="flex items-center justify-between">
-        <p className="text-sm" style={{ color: '#888' }}>
+        <p className="text-sm" style={{ color: '#71717a' }}>
           {users.length} team member{users.length !== 1 ? 's' : ''}
         </p>
         <button
           onClick={() => setShowAddForm(v => !v)}
           className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-white transition-colors"
-          style={{ backgroundColor: '#0070f3' }}
+          style={{ backgroundColor: '#3d6098' }}
         >
           <Plus className="h-4 w-4" />
           Add User
@@ -135,18 +135,18 @@ export function UserManagement() {
 
       {/* Error */}
       {error && (
-        <div className="text-sm px-3 py-2 rounded-md" style={{ backgroundColor: 'rgba(220,0,0,0.1)', color: '#f87171' }}>
+        <div className="text-sm px-3 py-2 rounded-md" style={{ backgroundColor: '#fef2f2', color: '#dc2626' }}>
           {error}
         </div>
       )}
 
       {/* Add User Form */}
       {showAddForm && (
-        <Card style={{ backgroundColor: '#111', border: '1px solid #333' }}>
+        <Card style={{ backgroundColor: '#ffffff', border: '1px solid #e4e4e7' }}>
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between">
-              <CardTitle className="text-base text-white">New Team Member</CardTitle>
-              <button onClick={() => setShowAddForm(false)} style={{ color: '#888' }}>
+              <CardTitle className="text-base" style={{ color: '#18181b' }}>New Team Member</CardTitle>
+              <button onClick={() => setShowAddForm(false)} style={{ color: '#71717a' }}>
                 <X className="h-4 w-4" />
               </button>
             </div>
@@ -154,7 +154,7 @@ export function UserManagement() {
           <CardContent>
             <form onSubmit={handleCreate} className="grid grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <Label className="text-white">Full Name *</Label>
+                <Label style={{ color: '#18181b' }}>Full Name *</Label>
                 <input
                   className={inputClass}
                   style={inputStyle}
@@ -165,7 +165,7 @@ export function UserManagement() {
                 />
               </div>
               <div className="space-y-1.5">
-                <Label className="text-white">Email *</Label>
+                <Label style={{ color: '#18181b' }}>Email *</Label>
                 <input
                   className={inputClass}
                   style={inputStyle}
@@ -177,7 +177,7 @@ export function UserManagement() {
                 />
               </div>
               <div className="space-y-1.5">
-                <Label className="text-white">Password *</Label>
+                <Label style={{ color: '#18181b' }}>Password *</Label>
                 <input
                   className={inputClass}
                   style={inputStyle}
@@ -190,23 +190,23 @@ export function UserManagement() {
                 />
               </div>
               <div className="space-y-1.5">
-                <Label className="text-white">Role *</Label>
+                <Label style={{ color: '#18181b' }}>Role *</Label>
                 <select
                   className={inputClass}
                   style={selectStyle}
                   value={newUser.role}
                   onChange={e => setNewUser(u => ({ ...u, role: e.target.value }))}
                 >
-                  {ROLES.map(r => <option key={r} value={r} style={{ backgroundColor: '#1a1a1a' }}>{r.charAt(0).toUpperCase() + r.slice(1)}</option>)}
+                  {ROLES.map(r => <option key={r} value={r}>{r.charAt(0).toUpperCase() + r.slice(1)}</option>)}
                 </select>
               </div>
               <div className="col-span-2 flex gap-3 pt-1">
-                <Button type="submit" disabled={saving} style={{ backgroundColor: '#0070f3', color: '#fff' }}>
+                <Button type="submit" disabled={saving} style={{ backgroundColor: '#3d6098', color: '#fff' }}>
                   {saving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
                   {saving ? 'Creating...' : 'Create User'}
                 </Button>
                 <Button type="button" variant="outline" onClick={() => setShowAddForm(false)}
-                  style={{ borderColor: '#333', color: '#888', backgroundColor: 'transparent' }}>
+                  style={{ borderColor: '#e4e4e7', color: '#71717a', backgroundColor: 'transparent' }}>
                   Cancel
                 </Button>
               </div>
@@ -216,20 +216,20 @@ export function UserManagement() {
       )}
 
       {/* Users Table */}
-      <Card style={{ backgroundColor: '#111', border: '1px solid #333' }}>
+      <Card style={{ backgroundColor: '#ffffff', border: '1px solid #e4e4e7' }}>
         <CardContent className="p-0">
           {loading ? (
             <div className="flex items-center justify-center py-12">
-              <Loader2 className="h-5 w-5 animate-spin" style={{ color: '#888' }} />
+              <Loader2 className="h-5 w-5 animate-spin" style={{ color: '#71717a' }} />
             </div>
           ) : (
             <table className="w-full text-sm">
               <thead>
-                <tr style={{ borderBottom: '1px solid #333' }}>
-                  <th className="text-left px-4 py-3 text-xs font-medium uppercase tracking-wide" style={{ color: '#888' }}>Name</th>
-                  <th className="text-left px-4 py-3 text-xs font-medium uppercase tracking-wide" style={{ color: '#888' }}>Email</th>
-                  <th className="text-left px-4 py-3 text-xs font-medium uppercase tracking-wide" style={{ color: '#888' }}>Role</th>
-                  <th className="text-left px-4 py-3 text-xs font-medium uppercase tracking-wide" style={{ color: '#888' }}>Added</th>
+                <tr style={{ borderBottom: '1px solid #e4e4e7', backgroundColor: '#f4f4f5' }}>
+                  <th className="text-left px-4 py-3 text-xs font-medium uppercase tracking-wide" style={{ color: '#71717a' }}>Name</th>
+                  <th className="text-left px-4 py-3 text-xs font-medium uppercase tracking-wide" style={{ color: '#71717a' }}>Email</th>
+                  <th className="text-left px-4 py-3 text-xs font-medium uppercase tracking-wide" style={{ color: '#71717a' }}>Role</th>
+                  <th className="text-left px-4 py-3 text-xs font-medium uppercase tracking-wide" style={{ color: '#71717a' }}>Added</th>
                   <th className="px-4 py-3" />
                 </tr>
               </thead>
@@ -238,7 +238,7 @@ export function UserManagement() {
                   const isEditing = editingId === user.id
                   const roleStyle = ROLE_STYLES[user.role] ?? ROLE_STYLES.viewer
                   return (
-                    <tr key={user.id} style={{ borderBottom: '1px solid #1a1a1a' }}>
+                    <tr key={user.id} style={{ borderBottom: '1px solid #f4f4f5' }}>
                       <td className="px-4 py-3">
                         {isEditing ? (
                           <input
@@ -248,10 +248,10 @@ export function UserManagement() {
                             onChange={e => setEditValues(v => ({ ...v, name: e.target.value }))}
                           />
                         ) : (
-                          <span className="font-medium text-white">{user.name}</span>
+                          <span className="font-medium" style={{ color: '#18181b' }}>{user.name}</span>
                         )}
                       </td>
-                      <td className="px-4 py-3" style={{ color: '#888' }}>{user.email}</td>
+                      <td className="px-4 py-3" style={{ color: '#71717a' }}>{user.email}</td>
                       <td className="px-4 py-3">
                         {isEditing ? (
                           <select
@@ -260,7 +260,7 @@ export function UserManagement() {
                             value={editValues.role}
                             onChange={e => setEditValues(v => ({ ...v, role: e.target.value }))}
                           >
-                            {ROLES.map(r => <option key={r} value={r} style={{ backgroundColor: '#1a1a1a' }}>{r.charAt(0).toUpperCase() + r.slice(1)}</option>)}
+                            {ROLES.map(r => <option key={r} value={r}>{r.charAt(0).toUpperCase() + r.slice(1)}</option>)}
                           </select>
                         ) : (
                           <span
@@ -271,7 +271,7 @@ export function UserManagement() {
                           </span>
                         )}
                       </td>
-                      <td className="px-4 py-3" style={{ color: '#888' }}>
+                      <td className="px-4 py-3" style={{ color: '#71717a' }}>
                         {format(parseISO(user.created_at), 'MMM d, yyyy')}
                       </td>
                       <td className="px-4 py-3 text-right">
@@ -290,7 +290,7 @@ export function UserManagement() {
                               <button
                                 onClick={() => setEditingId(null)}
                                 className="inline-flex items-center gap-1 text-xs font-medium"
-                                style={{ color: '#888' }}
+                                style={{ color: '#71717a' }}
                               >
                                 <X className="h-3 w-3" /> Cancel
                               </button>
@@ -300,7 +300,7 @@ export function UserManagement() {
                               <button
                                 onClick={() => startEdit(user)}
                                 className="inline-flex items-center gap-1 text-xs font-medium"
-                                style={{ color: '#888' }}
+                                style={{ color: '#71717a' }}
                               >
                                 <Pencil className="h-3 w-3" /> Edit
                               </button>
@@ -324,7 +324,7 @@ export function UserManagement() {
                 })}
                 {users.length === 0 && (
                   <tr>
-                    <td colSpan={5} className="px-4 py-12 text-center text-sm" style={{ color: '#888' }}>
+                    <td colSpan={5} className="px-4 py-12 text-center text-sm" style={{ color: '#71717a' }}>
                       No team members yet.
                     </td>
                   </tr>

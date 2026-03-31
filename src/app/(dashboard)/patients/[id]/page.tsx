@@ -38,8 +38,8 @@ function Field({ label, value }: { label: string; value: string | number | null 
   const display = typeof value === 'boolean' ? (value ? 'Yes' : 'No') : String(value)
   return (
     <div>
-      <dt className="text-xs font-medium uppercase tracking-wide" style={{ color: '#888' }}>{label}</dt>
-      <dd className="mt-0.5 text-sm text-white">{display}</dd>
+      <dt className="text-xs font-medium uppercase tracking-wide" style={{ color: '#71717a' }}>{label}</dt>
+      <dd className="mt-0.5 text-sm" style={{ color: '#18181b' }}>{display}</dd>
     </div>
   )
 }
@@ -53,7 +53,7 @@ function NicheList({ appt }: { appt: Appointment | CarePlanSignup }) {
   return (
     <div className="flex flex-wrap gap-1">
       {active.map(n => (
-        <span key={n as string} className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium capitalize" style={{ backgroundColor: 'rgba(0,112,243,0.15)', color: '#60a5fa' }}>
+        <span key={n as string} className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium capitalize" style={{ backgroundColor: 'rgba(61,96,152,0.1)', color: '#3d6098' }}>
           {(n as string).replace(/_/g, ' ')}
         </span>
       ))}
@@ -86,14 +86,14 @@ export default async function PatientDetailPage({ params }: { params: Promise<{ 
       />
       <div className="flex-1 p-6 space-y-4 max-w-5xl">
         <div className="flex items-center justify-between mb-2">
-          <Link href="/patients" className="inline-flex items-center text-sm font-medium transition-colors" style={{ color: '#888' }}>
+          <Link href="/patients" className="inline-flex items-center text-sm font-medium transition-colors" style={{ color: '#71717a' }}>
             <ArrowLeft className="h-4 w-4 mr-1" />
             Back to Patients
           </Link>
           <Link
             href={`/patients/${patient.id}/edit`}
-            className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-white transition-colors"
-            style={{ backgroundColor: '#1a1a1a', border: '1px solid #333' }}
+            className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors"
+            style={{ backgroundColor: '#f4f4f5', border: '1px solid #e4e4e7', color: '#18181b' }}
           >
             <Pencil className="h-4 w-4" />
             Edit Patient
@@ -231,7 +231,7 @@ export default async function PatientDetailPage({ params }: { params: Promise<{ 
                         <Field label="Signed Up Next" value={phase.signed_up_next} />
                       </dl>
                     ) : (
-                      <p className="text-xs" style={{ color: '#888' }}>Not started</p>
+                      <p className="text-xs" style={{ color: '#71717a' }}>Not started</p>
                     )}
                   </div>
                 </div>

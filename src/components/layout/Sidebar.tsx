@@ -16,6 +16,7 @@ import {
   ChevronRight,
   Megaphone,
   UserCheck,
+  SlidersHorizontal,
 } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
@@ -66,6 +67,11 @@ const navItems = [
     href: '/reports',
     icon: BarChart3,
   },
+  {
+    label: 'Settings',
+    href: '/settings',
+    icon: SlidersHorizontal,
+  },
 ]
 
 const bottomItems = [
@@ -88,15 +94,15 @@ export function Sidebar() {
   }
 
   return (
-    <aside className="flex flex-col w-64 min-h-screen shrink-0" style={{ backgroundColor: '#111111', borderRight: '1px solid #333333' }}>
+    <aside className="flex flex-col w-64 min-h-screen shrink-0" style={{ backgroundColor: '#f4f4f5', borderRight: '1px solid #e4e4e7' }}>
       {/* Logo */}
-      <div className="flex items-center gap-3 px-6 py-5" style={{ borderBottom: '1px solid #333333' }}>
-        <div className="h-9 w-9 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: '#0070f3' }}>
+      <div className="flex items-center gap-3 px-6 py-5" style={{ borderBottom: '1px solid #e4e4e7' }}>
+        <div className="h-9 w-9 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: '#3d6098' }}>
           <span className="text-white font-bold text-lg">V</span>
         </div>
         <div>
-          <p className="font-semibold text-sm leading-tight text-white">Vero Health</p>
-          <p className="text-xs leading-tight" style={{ color: '#888888' }}>Staff Portal</p>
+          <p className="font-semibold text-sm leading-tight" style={{ color: '#18181b' }}>Vero Health Center</p>
+          <p className="text-xs leading-tight" style={{ color: '#71717a' }}>Get Your Lifestyle Back</p>
         </div>
       </div>
 
@@ -114,11 +120,11 @@ export function Sidebar() {
                 'flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors group',
                 isActive
                   ? 'text-white'
-                  : 'hover:text-white'
+                  : 'hover:text-zinc-900'
               )}
               style={isActive
-                ? { backgroundColor: '#0070f3', color: '#ffffff' }
-                : { color: '#888888' }
+                ? { backgroundColor: '#3d6098', color: '#ffffff' }
+                : { color: '#71717a' }
               }
             >
               <item.icon className="h-4 w-4 shrink-0" />
@@ -130,15 +136,15 @@ export function Sidebar() {
       </nav>
 
       {/* Bottom */}
-      <div className="px-3 pb-4 space-y-0.5 pt-4" style={{ borderTop: '1px solid #333333' }}>
+      <div className="px-3 pb-4 space-y-0.5 pt-4" style={{ borderTop: '1px solid #e4e4e7' }}>
         {bottomItems.map((item) => (
           <Link
             key={item.href}
             href={item.href}
             className="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors"
             style={pathname.startsWith(item.href)
-              ? { backgroundColor: '#0070f3', color: '#ffffff' }
-              : { color: '#888888' }
+              ? { backgroundColor: '#3d6098', color: '#ffffff' }
+              : { color: '#71717a' }
             }
           >
             <item.icon className="h-4 w-4 shrink-0" />
@@ -147,8 +153,8 @@ export function Sidebar() {
         ))}
         <button
           onClick={handleSignOut}
-          className="w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors hover:text-white"
-          style={{ color: '#888888' }}
+          className="w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors hover:text-zinc-900"
+          style={{ color: '#71717a' }}
         >
           <LogOut className="h-4 w-4 shrink-0" />
           <span>Sign Out</span>

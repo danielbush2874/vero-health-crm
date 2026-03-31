@@ -184,6 +184,78 @@ export type MarketingExpense = {
   created_at: string
 }
 
+export type Niche = {
+  id: string
+  name: string
+  slug: string
+  description: string | null
+  color: string
+  is_active: boolean
+  sort_order: number
+  created_at: string
+}
+
+export type CarePlanTemplate = {
+  id: string
+  name: string
+  description: string | null
+  base_price: number | null
+  is_active: boolean
+  sort_order: number
+  created_at: string
+}
+
+export type CarePlanTemplateNiche = {
+  id: string
+  template_id: string
+  niche_id: string
+  default_price: number | null
+  default_frequency: string | null
+}
+
+export type PatientCarePlan = {
+  id: string
+  patient_id: string
+  template_id: string | null
+  status: string
+  signed_up: boolean | null
+  reason_not_signing_up: string | null
+  sign_up_date: string | null
+  payment_option: string | null
+  total_price: number | null
+  signed_up_by: string | null
+  created_at: string
+}
+
+export type PatientCarePlanNiche = {
+  id: string
+  patient_care_plan_id: string
+  niche_id: string
+  price: number | null
+}
+
+export type PatientPhase = {
+  id: string
+  patient_care_plan_id: string
+  phase_type: PhaseType
+  start_date: string | null
+  completion_date: string | null
+  showed_up: boolean | null
+  signed_up_next: boolean | null
+  reason_not_signing_up: string | null
+  frequency: string | null
+  team_member_id: string | null
+  payment_option: string | null
+  pif_price: number | null
+  created_at: string
+}
+
+export type AppSetting = {
+  key: string
+  value: string | null
+  updated_at: string
+}
+
 export type Database = {
   public: {
     Tables: {

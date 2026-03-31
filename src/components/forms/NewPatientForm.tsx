@@ -279,7 +279,7 @@ export function NewPatientForm() {
       )}
 
       <div className="flex gap-3">
-        <Button type="submit" className="bg-blue-600 hover:bg-blue-700" disabled={loading}>
+        <Button type="submit" style={{ backgroundColor: '#3d6098', color: '#ffffff' }} disabled={loading}>
           {loading ? 'Saving...' : 'Save Patient'}
         </Button>
         <Button type="button" variant="outline" onClick={() => router.back()}>

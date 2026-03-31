@@ -123,7 +123,7 @@ export function MarketingForm() {
           {error && <p className="text-xs text-red-600 bg-red-50 px-2 py-1.5 rounded">{error}</p>}
           {success && <p className="text-xs text-green-600 bg-green-50 px-2 py-1.5 rounded">Saved!</p>}
 
-          <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700" disabled={loading} size="sm">
+          <Button type="submit" className="w-full" style={{ backgroundColor: '#3d6098', color: '#ffffff' }} disabled={loading} size="sm">
             {loading ? 'Saving...' : 'Log Expense'}
           </Button>
         </form>

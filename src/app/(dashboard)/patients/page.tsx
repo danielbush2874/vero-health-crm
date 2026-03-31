@@ -41,13 +41,13 @@ function getPatientStatus(patient: PatientListItem) {
   const signup = patient.care_plan_signups?.[0]
   const appts = patient.appointments ?? []
 
-  if (phases.some(p => p.phase_type === 'wellness')) return { label: 'Wellness', bg: 'rgba(80,227,194,0.15)', color: '#50e3c2' }
-  if (phases.some(p => p.phase_type === 'corrective')) return { label: 'Corrective', bg: 'rgba(0,112,243,0.15)', color: '#0070f3' }
-  if (phases.some(p => p.phase_type === 'initial')) return { label: 'Initial Phase', bg: 'rgba(167,139,250,0.15)', color: '#a78bfa' }
-  if (signup?.signed_up) return { label: 'Signed Up', bg: 'rgba(99,102,241,0.15)', color: '#818cf8' }
-  if (appts.some(a => a.day_number === 2)) return { label: 'Day 2', bg: 'rgba(245,158,11,0.15)', color: '#f59e0b' }
-  if (appts.some(a => a.day_number === 1)) return { label: 'Day 1', bg: 'rgba(234,179,8,0.15)', color: '#eab308' }
-  return { label: 'Lead', bg: 'rgba(136,136,136,0.15)', color: '#888888' }
+  if (phases.some(p => p.phase_type === 'wellness')) return { label: 'Wellness', bg: 'rgba(5,150,105,0.1)', color: '#059669' }
+  if (phases.some(p => p.phase_type === 'corrective')) return { label: 'Corrective', bg: 'rgba(61,96,152,0.1)', color: '#3d6098' }
+  if (phases.some(p => p.phase_type === 'initial')) return { label: 'Initial Phase', bg: 'rgba(124,58,237,0.1)', color: '#7c3aed' }
+  if (signup?.signed_up) return { label: 'Signed Up', bg: 'rgba(61,96,152,0.1)', color: '#3d6098' }
+  if (appts.some(a => a.day_number === 2)) return { label: 'Day 2', bg: 'rgba(217,119,6,0.1)', color: '#d97706' }
+  if (appts.some(a => a.day_number === 1)) return { label: 'Day 1', bg: 'rgba(217,119,6,0.1)', color: '#d97706' }
+  return { label: 'Lead', bg: '#f4f4f5', color: '#71717a' }
 }
 
 export default async function PatientsPage() {
@@ -61,7 +61,7 @@ export default async function PatientsPage() {
           <Link
             href="/patients/new"
             className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-white transition-colors"
-            style={{ backgroundColor: '#0070f3' }}
+            style={{ backgroundColor: '#3d6098' }}
           >
             <Plus className="h-4 w-4" />
             Add New Patient
@@ -73,12 +73,12 @@ export default async function PatientsPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr style={{ borderBottom: '1px solid #333333' }}>
-                    <th className="text-left px-4 py-3 font-medium text-xs uppercase tracking-wide" style={{ color: '#888888' }}>Patient</th>
-                    <th className="text-left px-4 py-3 font-medium text-xs uppercase tracking-wide" style={{ color: '#888888' }}>ID #</th>
-                    <th className="text-left px-4 py-3 font-medium text-xs uppercase tracking-wide" style={{ color: '#888888' }}>Reference</th>
-                    <th className="text-left px-4 py-3 font-medium text-xs uppercase tracking-wide" style={{ color: '#888888' }}>First Contact</th>
-                    <th className="text-left px-4 py-3 font-medium text-xs uppercase tracking-wide" style={{ color: '#888888' }}>Status</th>
+                  <tr style={{ borderBottom: '1px solid #e4e4e7', backgroundColor: '#f4f4f5' }}>
+                    <th className="text-left px-4 py-3 font-medium text-xs uppercase tracking-wide" style={{ color: '#71717a' }}>Patient</th>
+                    <th className="text-left px-4 py-3 font-medium text-xs uppercase tracking-wide" style={{ color: '#71717a' }}>ID #</th>
+                    <th className="text-left px-4 py-3 font-medium text-xs uppercase tracking-wide" style={{ color: '#71717a' }}>Reference</th>
+                    <th className="text-left px-4 py-3 font-medium text-xs uppercase tracking-wide" style={{ color: '#71717a' }}>First Contact</th>
+                    <th className="text-left px-4 py-3 font-medium text-xs uppercase tracking-wide" style={{ color: '#71717a' }}>Status</th>
                     <th className="px-4 py-3"></th>
                   </tr>
                 </thead>
@@ -86,24 +86,24 @@ export default async function PatientsPage() {
                   {patients.map((patient) => {
                     const status = getPatientStatus(patient)
                     return (
-                      <tr key={patient.id} className="transition-colors" style={{ borderBottom: '1px solid #1a1a1a' }}>
+                      <tr key={patient.id} className="transition-colors" style={{ borderBottom: '1px solid #f4f4f5' }}>
                         <td className="px-4 py-3">
-                          <span className="font-medium text-white">
+                          <span className="font-medium" style={{ color: '#18181b' }}>
                             {patient.first_name} {patient.last_name}
                           </span>
                         </td>
-                        <td className="px-4 py-3" style={{ color: '#888888' }}>
+                        <td className="px-4 py-3" style={{ color: '#71717a' }}>
                           {patient.patient_id_number ?? '—'}
                         </td>
-                        <td className="px-4 py-3" style={{ color: '#888888' }}>
+                        <td className="px-4 py-3" style={{ color: '#71717a' }}>
                           <div className="leading-tight">
                             <div>{patient.reference_type ?? '—'}</div>
                             {patient.reference && (
-                              <div className="text-xs" style={{ color: '#555555' }}>{patient.reference}</div>
+                              <div className="text-xs" style={{ color: '#71717a' }}>{patient.reference}</div>
                             )}
                           </div>
                         </td>
-                        <td className="px-4 py-3" style={{ color: '#888888' }}>
+                        <td className="px-4 py-3" style={{ color: '#71717a' }}>
                           {patient.first_contact_date
                             ? format(parseISO(patient.first_contact_date), 'MMM d, yyyy')
                             : '—'}
@@ -129,7 +129,7 @@ export default async function PatientsPage() {
                             <Link
                               href={`/patients/${patient.id}`}
                               className="inline-flex items-center text-xs font-medium"
-                              style={{ color: '#0070f3' }}
+                              style={{ color: '#3d6098' }}
                             >
                               View <ChevronRight className="h-3 w-3 ml-0.5" />
                             </Link>
@@ -141,7 +141,7 @@ export default async function PatientsPage() {
                   })}
                   {patients.length === 0 && (
                     <tr>
-                      <td colSpan={6} className="px-4 py-12 text-center" style={{ color: '#888888' }}>
+                      <td colSpan={6} className="px-4 py-12 text-center" style={{ color: '#71717a' }}>
                         No patients yet. Add your first patient to get started.
                       </td>
                     </tr>

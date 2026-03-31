@@ -32,22 +32,22 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: '#000000' }}>
+    <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: '#ffffff' }}>
       <div className="w-full max-w-sm">
         {/* Logo */}
         <div className="flex flex-col items-center mb-8">
-          <div className="h-12 w-12 rounded-xl flex items-center justify-center mb-4" style={{ backgroundColor: '#0070f3' }}>
+          <div className="h-12 w-12 rounded-xl flex items-center justify-center mb-4" style={{ backgroundColor: '#3d6098' }}>
             <span className="text-white text-xl font-bold">V</span>
           </div>
-          <h1 className="text-2xl font-bold text-white">Vero Health Center</h1>
-          <p className="text-sm mt-1" style={{ color: '#888888' }}>Sign in to the staff portal</p>
+          <h1 className="text-2xl font-bold" style={{ color: '#18181b' }}>Vero Health Center</h1>
+          <p className="text-sm mt-1" style={{ color: '#71717a' }}>Sign in to the staff portal</p>
         </div>
 
         {/* Card */}
-        <div className="rounded-xl p-6" style={{ backgroundColor: '#111111', border: '1px solid #333333' }}>
+        <div className="rounded-xl p-6" style={{ backgroundColor: '#ffffff', border: '1px solid #e4e4e7' }}>
           <form onSubmit={handleLogin} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="email" className="text-white text-sm font-medium">Email</Label>
+              <Label htmlFor="email" className="text-sm font-medium" style={{ color: '#18181b' }}>Email</Label>
               <Input
                 id="email"
                 type="email"
@@ -56,12 +56,12 @@ export default function LoginPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 autoComplete="email"
-                className="text-white placeholder:text-[#555] h-9"
-                style={{ backgroundColor: '#1a1a1a', border: '1px solid #333333' }}
+                className="h-9"
+                style={{ backgroundColor: '#ffffff', border: '1px solid #e4e4e7', color: '#18181b' }}
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password" className="text-white text-sm font-medium">Password</Label>
+              <Label htmlFor="password" className="text-sm font-medium" style={{ color: '#18181b' }}>Password</Label>
               <Input
                 id="password"
                 type="password"
@@ -69,19 +69,19 @@ export default function LoginPage() {
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 autoComplete="current-password"
-                className="text-white h-9"
-                style={{ backgroundColor: '#1a1a1a', border: '1px solid #333333' }}
+                className="h-9"
+                style={{ backgroundColor: '#ffffff', border: '1px solid #e4e4e7', color: '#18181b' }}
               />
             </div>
             {error && (
-              <p className="text-sm px-3 py-2 rounded-md" style={{ color: '#ff4444', backgroundColor: 'rgba(220,0,0,0.1)', border: '1px solid rgba(220,0,0,0.2)' }}>
+              <p className="text-sm px-3 py-2 rounded-md" style={{ color: '#dc2626', backgroundColor: '#fef2f2', border: '1px solid rgba(220,38,38,0.2)' }}>
                 {error}
               </p>
             )}
             <Button
               type="submit"
               className="w-full font-medium h-9"
-              style={{ backgroundColor: '#0070f3', color: '#ffffff' }}
+              style={{ backgroundColor: '#3d6098', color: '#ffffff' }}
               disabled={loading}
             >
               {loading ? 'Signing in...' : 'Sign In'}

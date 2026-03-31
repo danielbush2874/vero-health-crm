@@ -81,48 +81,48 @@ export default async function DashboardPage() {
       value: data.totalPatients.toString(),
       icon: Users,
       description: 'All-time patients',
-      iconColor: '#0070f3',
-      iconBg: 'rgba(0,112,243,0.1)',
+      iconColor: '#3d6098',
+      iconBg: 'rgba(61,96,152,0.1)',
     },
     {
       title: 'Signed Up for Care',
       value: data.signedUp.toString(),
       icon: UserCheck,
       description: `${data.day2ToSignupRate.toFixed(0)}% Day 2 → Sign-up rate`,
-      iconColor: '#50e3c2',
-      iconBg: 'rgba(80,227,194,0.1)',
+      iconColor: '#059669',
+      iconBg: 'rgba(5,150,105,0.1)',
     },
     {
       title: 'Total Revenue',
       value: `$${data.totalRevenue.toLocaleString()}`,
       icon: DollarSign,
       description: 'PIF care plan value',
-      iconColor: '#22c55e',
-      iconBg: 'rgba(34,197,94,0.1)',
+      iconColor: '#059669',
+      iconBg: 'rgba(5,150,105,0.1)',
     },
     {
       title: 'Avg Show-Up Rate',
       value: `${data.avgShowUp.toFixed(1)}%`,
       icon: Activity,
       description: 'Last 30 days (PME)',
-      iconColor: '#a78bfa',
-      iconBg: 'rgba(167,139,250,0.1)',
+      iconColor: '#7c3aed',
+      iconBg: 'rgba(124,58,237,0.1)',
     },
     {
       title: 'Day 1 → Day 2',
       value: `${data.day1ToDay2Rate.toFixed(0)}%`,
       icon: TrendingUp,
       description: 'Scheduling conversion',
-      iconColor: '#f59e0b',
-      iconBg: 'rgba(245,158,11,0.1)',
+      iconColor: '#d97706',
+      iconBg: 'rgba(217,119,6,0.1)',
     },
     {
       title: 'Cost Per Lead',
       value: `$${data.costPerLead.toFixed(0)}`,
       icon: Target,
       description: `${data.totalLeads} total leads`,
-      iconColor: '#f472b6',
-      iconBg: 'rgba(244,114,182,0.1)',
+      iconColor: '#db2777',
+      iconBg: 'rgba(219,39,119,0.1)',
     },
   ]
 
@@ -137,9 +137,9 @@ export default async function DashboardPage() {
               <CardContent className="p-5">
                 <div className="flex items-start justify-between">
                   <div className="space-y-1">
-                    <p className="text-sm font-medium" style={{ color: '#888888' }}>{kpi.title}</p>
-                    <p className="text-2xl font-bold text-white">{kpi.value}</p>
-                    <p className="text-xs" style={{ color: '#555555' }}>{kpi.description}</p>
+                    <p className="text-sm font-medium" style={{ color: '#71717a' }}>{kpi.title}</p>
+                    <p className="text-2xl font-bold" style={{ color: '#18181b' }}>{kpi.value}</p>
+                    <p className="text-xs" style={{ color: '#71717a' }}>{kpi.description}</p>
                   </div>
                   <div className="p-2.5 rounded-lg" style={{ backgroundColor: kpi.iconBg }}>
                     <kpi.icon className="h-5 w-5" style={{ color: kpi.iconColor }} />
@@ -153,16 +153,16 @@ export default async function DashboardPage() {
         {/* Active Patients by Phase */}
         <div className="grid grid-cols-3 gap-4">
           {[
-            { label: 'Initial Phase', count: data.initialPhase, color: '#0070f3' },
-            { label: 'Corrective Phase', count: data.correctivePhase, color: '#f59e0b' },
-            { label: 'Wellness Phase', count: data.wellnessPhase, color: '#50e3c2' },
+            { label: 'Initial Phase', count: data.initialPhase, color: '#3d6098' },
+            { label: 'Corrective Phase', count: data.correctivePhase, color: '#d97706' },
+            { label: 'Wellness Phase', count: data.wellnessPhase, color: '#059669' },
           ].map((phase) => (
             <Card key={phase.label} className="border-0 shadow-sm">
               <CardContent className="p-5 flex items-center gap-4">
                 <div className="h-10 w-1.5 rounded-full" style={{ backgroundColor: phase.color }} />
                 <div>
-                  <p className="text-2xl font-bold text-white">{phase.count}</p>
-                  <p className="text-sm" style={{ color: '#888888' }}>{phase.label}</p>
+                  <p className="text-2xl font-bold" style={{ color: '#18181b' }}>{phase.count}</p>
+                  <p className="text-sm" style={{ color: '#71717a' }}>{phase.label}</p>
                 </div>
               </CardContent>
             </Card>
