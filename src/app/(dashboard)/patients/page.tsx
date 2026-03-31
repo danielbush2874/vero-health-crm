@@ -2,8 +2,9 @@ import { createClient } from '@/lib/supabase/server'
 import { Header } from '@/components/layout/Header'
 import { Card, CardContent } from '@/components/ui/card'
 import Link from 'next/link'
-import { Plus, ChevronRight } from 'lucide-react'
+import { Plus, ChevronRight, Pencil, Trash2 } from 'lucide-react'
 import { format, parseISO } from 'date-fns'
+import { DeletePatientButton } from '@/components/patients/DeletePatientButton'
 
 type PatientListItem = {
   id: string
@@ -40,13 +41,13 @@ function getPatientStatus(patient: PatientListItem) {
   const signup = patient.care_plan_signups?.[0]
   const appts = patient.appointments ?? []
 
-  if (phases.some(p => p.phase_type === 'wellness')) return { label: 'Wellness', color: 'bg-green-100 text-green-800' }
-  if (phases.some(p => p.phase_type === 'corrective')) return { label: 'Corrective', color: 'bg-blue-100 text-blue-800' }
-  if (phases.some(p => p.phase_type === 'initial')) return { label: 'Initial Phase', color: 'bg-purple-100 text-purple-800' }
-  if (signup?.signed_up) return { label: 'Signed Up', color: 'bg-indigo-100 text-indigo-800' }
-  if (appts.some(a => a.day_number === 2)) return { label: 'Day 2', color: 'bg-orange-100 text-orange-800' }
-  if (appts.some(a => a.day_number === 1)) return { label: 'Day 1', color: 'bg-yellow-100 text-yellow-800' }
-  return { label: 'Lead', color: 'bg-gray-100 text-gray-800' }
+  if (phases.some(p => p.phase_type === 'wellness')) return { label: 'Wellness', bg: 'rgba(80,227,194,0.15)', color: '#50e3c2' }
+  if (phases.some(p => p.phase_type === 'corrective')) return { label: 'Corrective', bg: 'rgba(0,112,243,0.15)', color: '#0070f3' }
+  if (phases.some(p => p.phase_type === 'initial')) return { label: 'Initial Phase', bg: 'rgba(167,139,250,0.15)', color: '#a78bfa' }
+  if (signup?.signed_up) return { label: 'Signed Up', bg: 'rgba(99,102,241,0.15)', color: '#818cf8' }
+  if (appts.some(a => a.day_number === 2)) return { label: 'Day 2', bg: 'rgba(245,158,11,0.15)', color: '#f59e0b' }
+  if (appts.some(a => a.day_number === 1)) return { label: 'Day 1', bg: 'rgba(234,179,8,0.15)', color: '#eab308' }
+  return { label: 'Lead', bg: 'rgba(136,136,136,0.15)', color: '#888888' }
 }
 
 export default async function PatientsPage() {
@@ -59,7 +60,8 @@ export default async function PatientsPage() {
         <div className="flex justify-end">
           <Link
             href="/patients/new"
-            className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 transition-colors"
+            className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-white transition-colors"
+            style={{ backgroundColor: '#0070f3' }}
           >
             <Plus className="h-4 w-4" />
             Add New Patient
@@ -71,60 +73,75 @@ export default async function PatientsPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b bg-slate-50">
-                    <th className="text-left px-4 py-3 font-medium text-slate-600">Patient</th>
-                    <th className="text-left px-4 py-3 font-medium text-slate-600">ID #</th>
-                    <th className="text-left px-4 py-3 font-medium text-slate-600">Reference</th>
-                    <th className="text-left px-4 py-3 font-medium text-slate-600">First Contact</th>
-                    <th className="text-left px-4 py-3 font-medium text-slate-600">Status</th>
+                  <tr style={{ borderBottom: '1px solid #333333' }}>
+                    <th className="text-left px-4 py-3 font-medium text-xs uppercase tracking-wide" style={{ color: '#888888' }}>Patient</th>
+                    <th className="text-left px-4 py-3 font-medium text-xs uppercase tracking-wide" style={{ color: '#888888' }}>ID #</th>
+                    <th className="text-left px-4 py-3 font-medium text-xs uppercase tracking-wide" style={{ color: '#888888' }}>Reference</th>
+                    <th className="text-left px-4 py-3 font-medium text-xs uppercase tracking-wide" style={{ color: '#888888' }}>First Contact</th>
+                    <th className="text-left px-4 py-3 font-medium text-xs uppercase tracking-wide" style={{ color: '#888888' }}>Status</th>
                     <th className="px-4 py-3"></th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody>
                   {patients.map((patient) => {
                     const status = getPatientStatus(patient)
                     return (
-                      <tr key={patient.id} className="hover:bg-slate-50 transition-colors">
+                      <tr key={patient.id} className="transition-colors" style={{ borderBottom: '1px solid #1a1a1a' }}>
                         <td className="px-4 py-3">
-                          <span className="font-medium text-slate-900">
+                          <span className="font-medium text-white">
                             {patient.first_name} {patient.last_name}
                           </span>
                         </td>
-                        <td className="px-4 py-3 text-slate-500">
+                        <td className="px-4 py-3" style={{ color: '#888888' }}>
                           {patient.patient_id_number ?? '—'}
                         </td>
-                        <td className="px-4 py-3 text-slate-500">
+                        <td className="px-4 py-3" style={{ color: '#888888' }}>
                           <div className="leading-tight">
                             <div>{patient.reference_type ?? '—'}</div>
                             {patient.reference && (
-                              <div className="text-xs text-slate-400">{patient.reference}</div>
+                              <div className="text-xs" style={{ color: '#555555' }}>{patient.reference}</div>
                             )}
                           </div>
                         </td>
-                        <td className="px-4 py-3 text-slate-500">
+                        <td className="px-4 py-3" style={{ color: '#888888' }}>
                           {patient.first_contact_date
                             ? format(parseISO(patient.first_contact_date), 'MMM d, yyyy')
                             : '—'}
                         </td>
                         <td className="px-4 py-3">
-                          <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ${status.color}`}>
+                          <span
+                            className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium"
+                            style={{ backgroundColor: status.bg, color: status.color }}
+                          >
                             {status.label}
                           </span>
                         </td>
                         <td className="px-4 py-3 text-right">
-                          <Link
-                            href={`/patients/${patient.id}`}
-                            className="inline-flex items-center text-blue-600 hover:text-blue-800 text-xs font-medium"
-                          >
-                            View <ChevronRight className="h-3 w-3 ml-0.5" />
-                          </Link>
+                          <div className="inline-flex items-center gap-2">
+                            <Link
+                              href={`/patients/${patient.id}/edit`}
+                              className="inline-flex items-center gap-1 text-xs font-medium transition-colors"
+                              style={{ color: '#888888' }}
+                            >
+                              <Pencil className="h-3 w-3" />
+                              Edit
+                            </Link>
+                            <Link
+                              href={`/patients/${patient.id}`}
+                              className="inline-flex items-center text-xs font-medium"
+                              style={{ color: '#0070f3' }}
+                            >
+                              View <ChevronRight className="h-3 w-3 ml-0.5" />
+                            </Link>
+                            <DeletePatientButton patientId={patient.id} patientName={`${patient.first_name} ${patient.last_name}`} />
+                          </div>
                         </td>
                       </tr>
                     )
                   })}
                   {patients.length === 0 && (
                     <tr>
-                      <td colSpan={6} className="px-4 py-12 text-center text-slate-400">
+                      <td colSpan={6} className="px-4 py-12 text-center" style={{ color: '#888888' }}>
                         No patients yet. Add your first patient to get started.
                       </td>
                     </tr>

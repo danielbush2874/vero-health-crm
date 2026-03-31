@@ -30,7 +30,6 @@ async function getDashboardData() {
   const recentMetrics = recentMetricsData as DailyMetric[] | null
   const marketingExpenses = marketingExpensesData as { total: number | null; leads_count: number | null; date: string }[] | null
 
-  // Conversion rates
   const day1Appts = appointments?.filter(a => a.day_number === 1) ?? []
   const day1Showed = day1Appts.filter(a => a.showed_up).length
   const day2Scheduled = day1Appts.filter(a => a.scheduled_day2).length
@@ -40,22 +39,18 @@ async function getDashboardData() {
   const signedUp = signups?.filter(s => s.signed_up).length ?? 0
   const totalSignupOpportunities = day2Showed
 
-  // Revenue
   const totalRevenue = signups
     ?.filter(s => s.signed_up && s.pif_price_picked)
     .reduce((sum, s) => sum + (s.pif_price_picked ?? 0), 0) ?? 0
 
-  // Active patients by phase
   const initialPhase = phases?.filter(p => p.phase_type === 'initial').length ?? 0
   const correctivePhase = phases?.filter(p => p.phase_type === 'corrective').length ?? 0
   const wellnessPhase = phases?.filter(p => p.phase_type === 'wellness').length ?? 0
 
-  // Avg show-up rate (last 30 days)
   const avgShowUp = recentMetrics && recentMetrics.length > 0
     ? recentMetrics.reduce((sum, m) => sum + (m.show_up_pct ?? 0), 0) / recentMetrics.length
     : 0
 
-  // Marketing: cost per lead
   const totalMarketingSpend = marketingExpenses?.reduce((sum, m) => sum + (m.total ?? 0), 0) ?? 0
   const totalLeads = marketingExpenses?.reduce((sum, m) => sum + (m.leads_count ?? 0), 0) ?? 0
   const costPerLead = totalLeads > 0 ? totalMarketingSpend / totalLeads : 0
@@ -86,48 +81,48 @@ export default async function DashboardPage() {
       value: data.totalPatients.toString(),
       icon: Users,
       description: 'All-time patients',
-      color: 'text-blue-600',
-      bg: 'bg-blue-50',
+      iconColor: '#0070f3',
+      iconBg: 'rgba(0,112,243,0.1)',
     },
     {
       title: 'Signed Up for Care',
       value: data.signedUp.toString(),
       icon: UserCheck,
       description: `${data.day2ToSignupRate.toFixed(0)}% Day 2 → Sign-up rate`,
-      color: 'text-green-600',
-      bg: 'bg-green-50',
+      iconColor: '#50e3c2',
+      iconBg: 'rgba(80,227,194,0.1)',
     },
     {
       title: 'Total Revenue',
       value: `$${data.totalRevenue.toLocaleString()}`,
       icon: DollarSign,
       description: 'PIF care plan value',
-      color: 'text-emerald-600',
-      bg: 'bg-emerald-50',
+      iconColor: '#22c55e',
+      iconBg: 'rgba(34,197,94,0.1)',
     },
     {
       title: 'Avg Show-Up Rate',
       value: `${data.avgShowUp.toFixed(1)}%`,
       icon: Activity,
       description: 'Last 30 days (PME)',
-      color: 'text-purple-600',
-      bg: 'bg-purple-50',
+      iconColor: '#a78bfa',
+      iconBg: 'rgba(167,139,250,0.1)',
     },
     {
       title: 'Day 1 → Day 2',
       value: `${data.day1ToDay2Rate.toFixed(0)}%`,
       icon: TrendingUp,
       description: 'Scheduling conversion',
-      color: 'text-orange-600',
-      bg: 'bg-orange-50',
+      iconColor: '#f59e0b',
+      iconBg: 'rgba(245,158,11,0.1)',
     },
     {
       title: 'Cost Per Lead',
       value: `$${data.costPerLead.toFixed(0)}`,
       icon: Target,
       description: `${data.totalLeads} total leads`,
-      color: 'text-pink-600',
-      bg: 'bg-pink-50',
+      iconColor: '#f472b6',
+      iconBg: 'rgba(244,114,182,0.1)',
     },
   ]
 
@@ -142,12 +137,12 @@ export default async function DashboardPage() {
               <CardContent className="p-5">
                 <div className="flex items-start justify-between">
                   <div className="space-y-1">
-                    <p className="text-sm text-slate-500 font-medium">{kpi.title}</p>
-                    <p className="text-2xl font-bold text-slate-900">{kpi.value}</p>
-                    <p className="text-xs text-slate-400">{kpi.description}</p>
+                    <p className="text-sm font-medium" style={{ color: '#888888' }}>{kpi.title}</p>
+                    <p className="text-2xl font-bold text-white">{kpi.value}</p>
+                    <p className="text-xs" style={{ color: '#555555' }}>{kpi.description}</p>
                   </div>
-                  <div className={`${kpi.bg} p-2.5 rounded-lg`}>
-                    <kpi.icon className={`h-5 w-5 ${kpi.color}`} />
+                  <div className="p-2.5 rounded-lg" style={{ backgroundColor: kpi.iconBg }}>
+                    <kpi.icon className="h-5 w-5" style={{ color: kpi.iconColor }} />
                   </div>
                 </div>
               </CardContent>
@@ -158,16 +153,16 @@ export default async function DashboardPage() {
         {/* Active Patients by Phase */}
         <div className="grid grid-cols-3 gap-4">
           {[
-            { label: 'Initial Phase', count: data.initialPhase, color: 'bg-blue-500' },
-            { label: 'Corrective Phase', count: data.correctivePhase, color: 'bg-orange-500' },
-            { label: 'Wellness Phase', count: data.wellnessPhase, color: 'bg-green-500' },
+            { label: 'Initial Phase', count: data.initialPhase, color: '#0070f3' },
+            { label: 'Corrective Phase', count: data.correctivePhase, color: '#f59e0b' },
+            { label: 'Wellness Phase', count: data.wellnessPhase, color: '#50e3c2' },
           ].map((phase) => (
             <Card key={phase.label} className="border-0 shadow-sm">
               <CardContent className="p-5 flex items-center gap-4">
-                <div className={`${phase.color} h-10 w-1.5 rounded-full`} />
+                <div className="h-10 w-1.5 rounded-full" style={{ backgroundColor: phase.color }} />
                 <div>
-                  <p className="text-2xl font-bold text-slate-900">{phase.count}</p>
-                  <p className="text-sm text-slate-500">{phase.label}</p>
+                  <p className="text-2xl font-bold text-white">{phase.count}</p>
+                  <p className="text-sm" style={{ color: '#888888' }}>{phase.label}</p>
                 </div>
               </CardContent>
             </Card>

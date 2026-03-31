@@ -88,15 +88,15 @@ export function Sidebar() {
   }
 
   return (
-    <aside className="flex flex-col w-64 min-h-screen bg-slate-900 text-slate-100 shrink-0">
+    <aside className="flex flex-col w-64 min-h-screen shrink-0" style={{ backgroundColor: '#111111', borderRight: '1px solid #333333' }}>
       {/* Logo */}
-      <div className="flex items-center gap-3 px-6 py-5 border-b border-slate-700">
-        <div className="h-9 w-9 rounded-lg bg-blue-500 flex items-center justify-center shrink-0">
+      <div className="flex items-center gap-3 px-6 py-5" style={{ borderBottom: '1px solid #333333' }}>
+        <div className="h-9 w-9 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: '#0070f3' }}>
           <span className="text-white font-bold text-lg">V</span>
         </div>
         <div>
-          <p className="font-semibold text-sm leading-tight">Vero Health</p>
-          <p className="text-xs text-slate-400 leading-tight">Staff Portal</p>
+          <p className="font-semibold text-sm leading-tight text-white">Vero Health</p>
+          <p className="text-xs leading-tight" style={{ color: '#888888' }}>Staff Portal</p>
         </div>
       </div>
 
@@ -113,9 +113,13 @@ export function Sidebar() {
               className={cn(
                 'flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors group',
                 isActive
-                  ? 'bg-blue-600 text-white'
-                  : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                  ? 'text-white'
+                  : 'hover:text-white'
               )}
+              style={isActive
+                ? { backgroundColor: '#0070f3', color: '#ffffff' }
+                : { color: '#888888' }
+              }
             >
               <item.icon className="h-4 w-4 shrink-0" />
               <span className="flex-1">{item.label}</span>
@@ -126,17 +130,16 @@ export function Sidebar() {
       </nav>
 
       {/* Bottom */}
-      <div className="px-3 pb-4 space-y-0.5 border-t border-slate-700 pt-4">
+      <div className="px-3 pb-4 space-y-0.5 pt-4" style={{ borderTop: '1px solid #333333' }}>
         {bottomItems.map((item) => (
           <Link
             key={item.href}
             href={item.href}
-            className={cn(
-              'flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors',
-              pathname.startsWith(item.href)
-                ? 'bg-blue-600 text-white'
-                : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-            )}
+            className="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors"
+            style={pathname.startsWith(item.href)
+              ? { backgroundColor: '#0070f3', color: '#ffffff' }
+              : { color: '#888888' }
+            }
           >
             <item.icon className="h-4 w-4 shrink-0" />
             <span>{item.label}</span>
@@ -144,7 +147,8 @@ export function Sidebar() {
         ))}
         <button
           onClick={handleSignOut}
-          className="w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors"
+          className="w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors hover:text-white"
+          style={{ color: '#888888' }}
         >
           <LogOut className="h-4 w-4 shrink-0" />
           <span>Sign Out</span>

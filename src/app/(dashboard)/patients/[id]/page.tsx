@@ -3,7 +3,7 @@ import { Header } from '@/components/layout/Header'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { ArrowLeft, CheckCircle2, XCircle, Clock } from 'lucide-react'
+import { ArrowLeft, CheckCircle2, XCircle, Clock, Pencil } from 'lucide-react'
 import { format, parseISO } from 'date-fns'
 import type { Patient, Appointment, CarePlanSignup, CarePhase, Dropout, Testimonial } from '@/lib/types/database'
 
@@ -38,8 +38,8 @@ function Field({ label, value }: { label: string; value: string | number | null 
   const display = typeof value === 'boolean' ? (value ? 'Yes' : 'No') : String(value)
   return (
     <div>
-      <dt className="text-xs text-slate-400 font-medium uppercase tracking-wide">{label}</dt>
-      <dd className="mt-0.5 text-sm text-slate-900">{display}</dd>
+      <dt className="text-xs font-medium uppercase tracking-wide" style={{ color: '#888' }}>{label}</dt>
+      <dd className="mt-0.5 text-sm text-white">{display}</dd>
     </div>
   )
 }
@@ -53,7 +53,7 @@ function NicheList({ appt }: { appt: Appointment | CarePlanSignup }) {
   return (
     <div className="flex flex-wrap gap-1">
       {active.map(n => (
-        <span key={n as string} className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-50 text-blue-700 capitalize">
+        <span key={n as string} className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium capitalize" style={{ backgroundColor: 'rgba(0,112,243,0.15)', color: '#60a5fa' }}>
           {(n as string).replace(/_/g, ' ')}
         </span>
       ))}
@@ -85,10 +85,18 @@ export default async function PatientDetailPage({ params }: { params: Promise<{ 
         description={`Patient ID: ${patient.patient_id_number ?? 'Not assigned'}`}
       />
       <div className="flex-1 p-6 space-y-4 max-w-5xl">
-        <div className="flex items-center gap-2 mb-2">
-          <Link href="/patients" className="inline-flex items-center text-sm text-slate-500 hover:text-slate-700 font-medium">
+        <div className="flex items-center justify-between mb-2">
+          <Link href="/patients" className="inline-flex items-center text-sm font-medium transition-colors" style={{ color: '#888' }}>
             <ArrowLeft className="h-4 w-4 mr-1" />
             Back to Patients
+          </Link>
+          <Link
+            href={`/patients/${patient.id}/edit`}
+            className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-white transition-colors"
+            style={{ backgroundColor: '#1a1a1a', border: '1px solid #333' }}
+          >
+            <Pencil className="h-4 w-4" />
+            Edit Patient
           </Link>
         </div>
 
@@ -223,7 +231,7 @@ export default async function PatientDetailPage({ params }: { params: Promise<{ 
                         <Field label="Signed Up Next" value={phase.signed_up_next} />
                       </dl>
                     ) : (
-                      <p className="text-xs text-slate-400">Not started</p>
+                      <p className="text-xs" style={{ color: '#888' }}>Not started</p>
                     )}
                   </div>
                 </div>
@@ -237,7 +245,7 @@ export default async function PatientDetailPage({ params }: { params: Promise<{ 
           {dropouts.length > 0 && (
             <Card className="border-0 shadow-sm border-l-4 border-l-red-400">
               <CardHeader className="pb-3">
-                <CardTitle className="text-base text-red-700">Dropout Record</CardTitle>
+                <CardTitle className="text-base" style={{ color: '#f87171' }}>Dropout Record</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
                 {dropouts.map(d => (
